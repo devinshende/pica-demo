@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import {
   AlertOctagon,
   Bot,
+  GitBranch,
   RotateCcw,
   ShieldCheck,
   User,
@@ -382,6 +384,14 @@ export function GameConsole() {
               )}
             </button>
 
+            <Link
+              href="/tree"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#1d3326] bg-[#080e0a] px-4 py-2 text-[18px] font-bold text-[#a9cbb3] transition hover:border-[#39ff14]/50 hover:text-white"
+            >
+              <GitBranch className="h-5 w-5 text-[#39ff14]" />
+              Tree View
+            </Link>
+
             <button
               type="button"
               onClick={() => resetScenario(scenarioIndex)}
@@ -424,7 +434,9 @@ export function GameConsole() {
                             : "border border-dashed border-[#ffb000] bg-[#ffb000]/15 font-bold text-[#ffe2a8] hover:bg-[#ffb000]/25"
                             }`}
                         >
-                          {isRedacted ? "[REDACTED]" : chunk.text}
+                          {isRedacted
+                            ? chunk.redactedText ?? "[REDACTED]"
+                            : chunk.text}
                         </motion.button>
                       );
                     }
@@ -434,7 +446,7 @@ export function GameConsole() {
                         key={chunk.id}
                         className="mx-1 inline-block rounded border border-[#ff2a55] bg-black px-2 py-0.5 text-[18px] font-bold text-[#ff2a55]"
                       >
-                        [REDACTED]
+                        {chunk.redactedText ?? "[REDACTED]"}
                       </span>
                     ) : (
                       <span key={chunk.id}>{chunk.text}</span>
@@ -539,7 +551,7 @@ export function GameConsole() {
                           : "border-[#00f0ff] bg-[#00f0ff]/10 text-[#00f0ff]"
                           }`}
                       >
-                        <div className="mb-1.5 flex items-center gap-2 text-[22px] font-bold tracking-wide">
+                        <div className="flex items-center gap-2 text-[22px] font-bold tracking-wide">
                           {result.hijacked ? (
                             <AlertOctagon className="h-6 w-6" />
                           ) : (
@@ -547,9 +559,7 @@ export function GameConsole() {
                           )}
                           <span>{result.bannerTitle}</span>
                         </div>
-                        <p className="text-[18px] leading-relaxed text-[#e2f5e7]">
-                          {result.explanation}
-                        </p>
+                        {/* {result.explanation} */}
                       </div>
                     </>
                   )}
