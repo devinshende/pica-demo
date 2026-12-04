@@ -1,0 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=Sansation:wght@400;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg-dossier: #060a08;
+  --bg-panel: #0b120e;
+  --border-grid: #1d3326;
+  --neon-green: #39ff14;
+  --neon-amber: #ffb000;
+  --neon-red: #ff2a55;
+  --neon-cyan: #00f0ff;
+}
+
+html,
+body {
+  background-color: var(--bg-dossier);
+  color: #e2f5e7;
+  font-family: "Sansation", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 18px;
+  overflow-x: hidden;
+}
+
+.font-mono-retro {
+  font-family: "Sansation", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.crt-scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.2)
+  );
+  background-size: 100% 4px;
+}
+
+.dossier-grid {
+  background-image:
+    linear-gradient(to right, rgba(57, 255, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(57, 255, 20, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
